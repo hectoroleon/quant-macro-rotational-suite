@@ -33,25 +33,27 @@ The table below logs the performance metrics generated during each phase of deve
 To see why the strategy evolved so dramatically, let's break down how the logical rules forced changes in our results:
 
 [Phase 1 / 2: Defensive Mean Reversion Pipeline]
+
 Market Drop ---> Spike in ERP Z-Score ---> Catches Falling Knife Early ---> Time-Stop Cuts Positions Short 
 
 [Phase 3 / 4: Aggressive Macro Velocity Engine]
+
 Fed Balance Expanding + Asset Price > SMA_200 + Top ROC Index ---> Deploy 3x Leverage ---> Macro Drains ---> 100% Cash Shield
 
 ### A. The Danger of Overly Strict Rules
-In our first attempts (Phases 1 and 2), requiring a strict entry threshold of $+1.5$ standard deviations on the short-term Equity Risk Premium (ERP) created a bottleneck[cite: 1385]. Because stock indexes naturally rise over time alongside economic growth, the market rarely drops into extreme "value" zones during normal conditions[cite: 1386]. This strictness trapped the system in cash, leaving it completely on the sidelines[cite: 1387].
+In our first attempts (Phases 1 and 2), requiring a strict entry threshold of $+1.5$ standard deviations on the short-term Equity Risk Premium (ERP) created a bottleneck. Because stock indexes naturally rise over time alongside economic growth, the market rarely drops into extreme "value" zones during normal conditions. This strictness trapped the system in cash, leaving it completely on the sidelines.
 
 ### B. Catching the Big Waves
-The major breakthrough in Phase 3 came from removing fixed time horizons[cite: 1388]. By allowing the algorithm to ride long-term trend expansions as long as the 200-day Simple Moving Average ($SMA_{200}$) and central bank liquidity indicators remained strong, the framework transformed from a timid tracker into an aggressive trend follower[cite: 1389].
+The major breakthrough in Phase 3 came from removing fixed time horizons. By allowing the algorithm to ride long-term trend expansions as long as the 200-day Simple Moving Average ($SMA_{200}$) and central bank liquidity indicators remained strong, the framework transformed from a timid tracker into an aggressive trend follower.
 
 ### C. Leveraging Safety Natively
-Using triple leverage ($3x$) via instruments like UPRO and TQQQ without strict macro protections is incredibly dangerous[cite: 1391]. A standard $-30\%$ market drop would trigger a devastating $-90\%$ wipeout for a retail account[cite: 1391].
+Using triple leverage ($3x$) via instruments like UPRO and TQQQ without strict macro protections is incredibly dangerous. A standard $-30\%$ market drop would trigger a devastating $-90\%$ wipeout for a retail account.
 
-Our final production framework bypassed this structural risk by running an objective central bank proxy[cite: 1392]:
+Our final production framework bypassed this structural risk by running an objective central bank proxy:
 
 $$\text{Net Liquidity} = \text{Fed Total Assets (WALCL)} - \text{TGA (WTREGEN)} - \text{Reverse Repos (RRPONTSYD)}$$
 
-Because the system immediately flattens all risk exposure to $100\%$ Cash the exact moment global system money drains below its 4-week moving average, the strategy completely evaded the leverage crashes of 2020 and 2022, securing an exceptional Sharpe Ratio of **$0.89$**[cite: 1393].
+Because the system immediately flattens all risk exposure to $100\%$ Cash the exact moment global system money drains below its 4-week moving average, the strategy completely evaded the leverage crashes of 2020 and 2022, securing an exceptional Sharpe Ratio of **$0.89$**.
 
 ---
 
@@ -85,11 +87,15 @@ The macro direction filter computes a 4-week simple moving average ($\text{MA}_{
 $$\text{Liquidity Flag}_t = \begin{cases} 1 & \text{if } L_t > \text{MA}_{4w}(L)_t \\ 0 & \text{otherwise} \end{cases}$$
 
 ### B. Cross-Sectional Velocity & Core Filters
+
 When $\text{Liquidity Flag}_t = 1$, the engine activates long risk parameters. It evaluates price stability and relative momentum in parallel across the asset universe:
 1.  **Structural Filter:** The closing price of the underlying index must stand strictly above its 200-day moving average ($SMA_{200}$):
-    $$\text{Trend Filter}_t = \begin{cases} 1 & \text{if } \text{Close}_t > SMA_{200}(\text{Close})_t \\ 0 & \text{otherwise} \end{cases}$$
+
+    $\text{Trend Filter}_t = \begin{cases} 1 & \text{if } \text{Close}_t > SMA_{200}(\text{Close})_t \\ 0 & \text{otherwise} \end{cases}$
+
 2.  **Relative Momentum Factor:** The engine computes a 126-day Rate of Change ($ROC$) matrix to identify the high-velocity index vehicle:
-    $$ROC_{126} = \left( \frac{\text{Close}_t - \text{Close}_{t-126}}{\text{Close}_{t-126}} \right) \times 100$$
+    
+    $ROC_{126} = \left( \frac{\text{Close}_t - \text{Close}_{t-126}}{\text{Close}_{t-126}} \right) \times 100$
 
 The asset displaying the highest statistical $ROC_{126}$ value is assigned an exclusive binary assignment flag ($1$), while the lagging asset is set to $0$. If trend lines split or liquidity parameters register structural decay ($0$), the system forces a comprehensive fallback directive to $100\%$ Cash.
 
