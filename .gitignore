@@ -1,0 +1,12 @@
+# Credentials and environment variables
+.env
+
+# Temporary and cache files
+__pycache__/
+*.pyc
+venv/
+.DS_Store
+
+# Heavy historical data files
+data/*.csv
+data/*.png
